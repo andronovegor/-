@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Удалённый рекрутинг — Официальное сотрудничество с ИП</title>
+  <meta name="description" content="Удалённая работа рекрутером по подбору курьеров. Неограниченный доход, бесплатное обучение с нуля, официальное сотрудничество с ИП по договору оказания услуг." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: #151e31;
+      --bg-card-hover: #1a253c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.35);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --secondary: #6366f1;
+      --secondary-soft: rgba(99, 102, 241, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --container: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.08), transparent 40%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Mobile Nav */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-desktop a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04130d;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-lg {
+      padding: 15px 28px;
+      font-size: 16px;
+      border-radius: var(--radius-md);
+    }
+
+    /* Mobile Horizontal Pill Bar */
+    .nav-mobile {
+      display: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      gap: 8px;
+      background: rgba(9, 13, 22, 0.92);
+    }
+
+    .nav-mobile::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-mobile a {
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .nav-mobile a:hover,
+    .nav-mobile a:active {
+      color: var(--text);
+      border-color: var(--border-accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #34d399 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .stat-value {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value.accent {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+      max-width: 680px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Conditions Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon.indigo {
+      background: var(--secondary-soft);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #818cf8;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+
+    .card p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(16, 185, 129, 0.5);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Calculator */
+    .calc-box {
+      background: linear-gradient(180deg, #151e31 0%, #101726 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .calc-control {
+      margin-bottom: 26px;
+    }
+
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .calc-label-row span {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .calc-count {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 3px solid #090d16;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.6);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 3px solid #090d16;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .tier-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tier-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tier-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+    }
+
+    .tier-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .tier-rate {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tier-btn.active .tier-rate {
+      color: var(--accent);
+    }
+
+    .calc-result {
+      background: rgba(9, 13, 22, 0.7);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .calc-result-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .calc-total {
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .calc-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .calc-meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calc-meta strong {
+      color: var(--text);
+    }
+
+    /* Official / Legal Block */
+    .legal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .legal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .legal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .check-badge {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .requisites-box {
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .requisites-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .req-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .req-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .req-row span {
+      color: var(--text-muted);
+    }
+
+    .req-row strong {
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      transition: border-color 0.2s;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-accent);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 16.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+
+    details.faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    details.faq-item p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(99, 102, 241, 0.14) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 24px;
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--text-dim);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-info p {
+      margin-bottom: 4px;
+    }
+
+    .footer-inn {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .footer-tg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .footer-tg:hover {
+      border-color: var(--border-accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .calc-box,
+      .legal-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop {
+        display: none;
+      }
+      .nav-mobile {
+        display: flex;
+      }
+      .hero {
+        padding: 44px 0 36px;
+      }
+      .stats-grid,
+      .cards-grid,
+      .steps-grid,
+      .tier-group {
+        grid-template-columns: 1fr;
+      }
+      .calc-box,
+      .legal-card,
+      .cta-banner {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>HR·RECRUIT</span>
+        <span class="brand-tag">ИП · Оферта</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#conditions">Условия</a>
+        <a href="#steps">Как строится работа</a>
+        <a href="#calculator">Калькулятор дохода</a>
+        <a href="#official">Официальность</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="https://t.me/egrwork" target="_blank" rel="noopener" class="btn btn-primary">
+        Telegram @egrwork
+      </a>
+    </div>
+
+    <!-- Mobile Horizontal Bar -->
+    <nav class="nav-mobile" aria-label="Мобильная навигация">
+      <a href="#conditions">Условия</a>
+      <a href="#steps">Этапы работы</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#official">Официальность</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Удалённый формат · Официальное сотрудничество с ИП</div>
+        <h1>Привлекайте курьеров удалённо с <span>неограниченным доходом</span></h1>
+        <p class="hero-sub">
+          Информационно-рекрутинговый проект по подбору персонала для федеральных сервисов доставки. Бесплатное обучение с нуля, готовые связки и прозрачные безналичные выплаты по реквизитам.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://t.me/egrwork" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            Подключиться в Telegram
+          </a>
+          <a href="#calculator" class="btn btn-outline btn-lg">
+            Рассчитать вознаграждение
+          </a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value accent">до 51 000 – 54 000 ₽</div>
+            <div class="stat-label">Вознаграждение за каждого курьера, выполнившего целевые условия</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Без потолка</div>
+            <div class="stat-label">Доход не ограничен — зависит только от количества привлечённых кандидатов</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0 ₽ на старт</div>
+            <div class="stat-label">Бесплатное обучение, скрипты общения и готовые источники трафика</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conditions -->
+    <section id="conditions">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Условия сотрудничества</div>
+          <h2 class="section-title">Прозрачная модель работы на результат</h2>
+          <p class="section-desc">
+            Фиксированные ставки за целевое действие, официальное оформление отношений и поддержка куратора на каждом шаге.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">∞</div>
+            <h3>Неограниченный доход</h3>
+            <p>
+              Верхнего потолка нет — заработок зависит только от количества привлечённых кандидатов. Вознаграждение за каждого оформленного курьера, выполнившего целевые условия сервиса, составляет <strong>до 51 000 – 54 000 ₽</strong>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon indigo">✓</div>
+            <h3>Официальное сотрудничество без скрытых комиссий</h3>
+            <p>
+              Работаем официально в статусе <strong>ИП (ИНН 352830816303)</strong> по договору оказания услуг / публичной оферте. Фиксированные ставки за целевое действие, прозрачный расчёт и никаких скрытых удержаний.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">₽</div>
+            <h3>Прозрачные безналичные выплаты</h3>
+            <p>
+              Вознаграждение перечисляется безналичным способом по реквизитам после подтверждения целевого действия со стороны партнёрского сервиса доставки.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon indigo">⌂</div>
+            <h3>Полностью удалённый формат и свободный график</h3>
+            <p>
+              Работать можно из любого города с телефона или ноутбука, совмещая с учёбой или основной занятостью без привязки к расписанию.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">★</div>
+            <h3>Бесплатное обучение и готовые связки</h3>
+            <p>
+              Даём пошаговую инструкцию с нуля, проверенные источники трафика, шаблоны объявлений и скрипты общения с кандидатами.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon indigo">✈</div>
+            <h3>Прямая поддержка куратора</h3>
+            <p>
+              Помогаем на каждом этапе — от размещения первых вакансий до контроля статусов кандидатов и получения выплаты. Связь напрямую в Telegram: <a href="https://t.me/egrwork" target="_blank" rel="noopener" class="inline-link">@egrwork</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section id="steps">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Алгоритм</div>
+          <h2 class="section-title">Как строится работа</h2>
+          <p class="section-desc">
+            Понятный процесс из четырёх этапов — от получения инструкций до зачисления вознаграждения.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Подключаетесь к проекту и изучаете материалы</h3>
+            <p>
+              Знакомитесь с условиями оферты, получаете готовые связки и инструменты для поиска курьеров в федеральные сервисы доставки.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Привлекаете кандидатов на вакансии</h3>
+            <p>
+              Размещаете предложения на доступных площадках, консультируете откликнувшихся по базовым условиям и передаёте заявки на оформление.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Кандидат выходит на линию и выполняет заказы</h3>
+            <p>
+              Отслеживаете статус каждого привлечённого курьера до выполнения им минимального порога целевых заказов.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Получаете вознаграждение</h3>
+            <p>
+              После сверки и подтверждения целевого действия выплата переводится безналичным способом по вашим реквизитам.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Расчёт</div>
+          <h2 class="section-title">Калькулятор вашего вознаграждения</h2>
+          <p class="section-desc">
+            Выберите количество привлечённых курьеров, выполнивших целевое действие, и ориентир по ставке региона.
+          </p>
+        </div>
+
+        <div class="calc-box">
+          <div>
+            <div class="calc-control">
+              <div class="calc-label-row">
+                <span>Оформленных курьеров в месяц</span>
+                <span class="calc-count" id="couriersValue">5 чел.</span>
+              </div>
+              <input type="range" id="couriersRange" min="1" max="25" value="5" aria-label="Количество курьеров" />
+              <div class="presets">
+                <button type="button" class="preset-btn" data-val="2">2 курьера</button>
+                <button type="button" class="preset-btn active" data-val="5">5 курьеров</button>
+                <button type="button" class="preset-btn" data-val="12">12 курьеров</button>
+                <button type="button" class="preset-btn" data-val="20">20 курьеров</button>
+              </div>
+            </div>
+
+            <div class="calc-control" style="margin-bottom: 0;">
+              <div class="calc-label-row">
+                <span>Ориентир ставки за целевого кандидата</span>
+              </div>
+              <div class="tier-group">
+                <button type="button" class="tier-btn" data-rate="18000">
+                  <span class="tier-title">Регионы</span>
+                  <span class="tier-rate">~ 18 000 ₽ / чел.</span>
+                </button>
+                <button type="button" class="tier-btn active" data-rate="32000">
+                  <span class="tier-title">Миллионники</span>
+                  <span class="tier-rate">~ 32 000 ₽ / чел.</span>
+                </button>
+                <button type="button" class="tier-btn" data-rate="52500">
+                  <span class="tier-title">Москва и СПб</span>
+                  <span class="tier-rate">до 54 000 ₽ / чел.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <div class="calc-result-label">Расчётное вознаграждение за период</div>
+              <div class="calc-total" id="totalPayout">160 000 ₽</div>
+            </div>
+
+            <div class="calc-meta">
+              <div>
+                <span>Привлечено кандидатов:</span>
+                <strong id="metaCount">5 чел.</strong>
+              </div>
+              <div>
+                <span>Ставка за целевое действие:</span>
+                <strong id="metaRate">32 000 ₽</strong>
+              </div>
+              <div>
+                <span>Верхний лимит дохода:</span>
+                <strong>Не ограничен</strong>
+              </div>
+            </div>
+
+            <a href="https://t.me/egrwork" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+              Запросить актуальную сетку ставок
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Status -->
+    <section id="official">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Правовая основа</div>
+          <h2 class="section-title">Официальное и прозрачное сотрудничество</h2>
+          <p class="section-desc">
+            Все договорённости зафиксированы в публичной оферте, а расчёты проходят безналичным способом.
+          </p>
+        </div>
+
+        <div class="legal-card">
+          <ul class="legal-list">
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Договор возмездного оказания услуг:</strong> сотрудничество строится на основании публичной оферты на оказание информационных и рекрутинговых услуг.</span>
+            </li>
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Безналичные расчёты по реквизитам:</strong> вознаграждение выплачивается официально с расчётного счёта ИП после подтверждения целевого действия кандидата.</span>
+            </li>
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Никаких взносов и платных доступов:</strong> обучение, шаблоны объявлений и сопровождение куратора предоставляются бесплатно.</span>
+            </li>
+            <li>
+              <span class="check-badge">✓</span>
+              <span><strong>Свободный формат:</strong> взаимодействие не является трудовым договором — вы самостоятельно выбираете объём занятости и каналы поиска кандидатов.</span>
+            </li>
+          </ul>
+
+          <div class="requisites-box">
+            <div class="requisites-title">Реквизиты проекта</div>
+            <div class="req-row">
+              <span>Правовой статус</span>
+              <strong>Индивидуальный предприниматель</strong>
+            </div>
+            <div class="req-row">
+              <span>ИНН</span>
+              <strong>352830816303</strong>
+            </div>
+            <div class="req-row">
+              <span>Формат договора</span>
+              <strong>Возмездное оказание услуг (оферта)</strong>
+            </div>
+            <div class="req-row">
+              <span>Канал связи</span>
+              <strong><a href="https://t.me/egrwork" target="_blank" rel="noopener" class="inline-link">@egrwork</a></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Ответы на вопросы</div>
+          <h2 class="section-title">Частые вопросы перед стартом</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Нужен ли опыт в HR или подборе персонала?</summary>
+            <p>
+              Нет, опыт не требуется. Вы получаете пошаговое обучение с нуля: готовые тексты объявлений, проверенные площадки для размещения, скрипты общения с кандидатами и личную поддержку куратора.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Как оформляется сотрудничество?</summary>
+            <p>
+              Сотрудничество ведётся официально с ИП (ИНН 352830816303) на условиях договора возмездного оказания услуг (публичной оферты). Вы работаете удалённо в удобном графике без привязки к офису.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Когда и как выплачивается вознаграждение?</summary>
+            <p>
+              Вознаграждение начисляется за каждого привлечённого курьера, который вышел на линию и выполнил целевое количество заказов. После сверки статусов со стороны партнёрского сервиса сумма перечисляется безналичным способом по вашим реквизитам.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Есть ли ограничения по доходу или количеству кандидатов?</summary>
+            <p>
+              Верхнего потолка нет — доход не ограничен. Вознаграждение за одного оформленного курьера, выполнившего целевые условия, составляет до 51 000 – 54 000 ₽ в зависимости от города и условий конкретного сервиса доставки.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Нужно ли что-то оплачивать для старта?</summary>
+            <p>
+              Нет. Обучение, готовые связки и сопровождение бесплатны. Никаких стартовых взносов или скрытых комиссий при выплате вознаграждения нет.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Готовы начать и получить готовые связки?</h2>
+            <p>
+              Напишите в Telegram — отправим актуальные ставки по городам, условия оферты и стартовые инструкции для запуска первых объявлений.
+            </p>
+          </div>
+          <a href="https://t.me/egrwork" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            Написать @egrwork в Telegram
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p>Информационно-рекрутинговый проект по привлечению специалистов по подбору персонала.</p>
+        <p class="footer-inn">Официальная деятельность ведётся в статусе ИП · ИНН 352830816303</p>
+        <p>Сотрудничество осуществляется на условиях возмездного оказания услуг (публичной оферты). Информация на сайте не является трудовым договором.</p>
+      </div>
+
+      <a href="https://t.me/egrwork" target="_blank" rel="noopener" class="footer-tg">
+        Telegram: @egrwork
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const range = document.getElementById('couriersRange');
+      const countLabel = document.getElementById('couriersValue');
+      const totalLabel = document.getElementById('totalPayout');
+      const metaCount = document.getElementById('metaCount');
+      const metaRate = document.getElementById('metaRate');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      const tierBtns = document.querySelectorAll('.tier-btn');
+
+      let currentCount = parseInt(range.value, 10);
+      let currentRate = 32000;
+
+      function formatRub(num) {
+        return num.toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function declension(n) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return n + ' курьер';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return n + ' курьера';
+        return n + ' курьеров';
+      }
+
+      function updateCalc() {
+        const total = currentCount * currentRate;
+        countLabel.textContent = currentCount + ' чел.';
+        totalLabel.textContent = formatRub(total);
+        metaCount.textContent = declension(currentCount);
+        metaRate.textContent = formatRub(currentRate);
+
+        presetBtns.forEach((btn) => {
+          btn.classList.toggle('active', parseInt(btn.dataset.val, 10) === currentCount);
+        });
+      }
+
+      range.addEventListener('input', function () {
+        currentCount = parseInt(this.value, 10);
+        updateCalc();
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          currentCount = parseInt(this.dataset.val, 10);
+          range.value = currentCount;
+          updateCalc();
+        });
+      });
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          tierBtns.forEach((b) => b.classList.remove('active'));
+          this.classList.add('active');
+          currentRate = parseInt(this.dataset.rate, 10);
+          updateCalc();
+        });
+      });
+
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
